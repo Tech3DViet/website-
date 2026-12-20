@@ -92,9 +92,12 @@ ${body}
 </body>
 </html>
 `;
+  // relative links, so the site also works under a sub-path (https://<org>.github.io/<repo>/)
+  const R = "../".repeat(file.split("/").length - 1);
+  const rel = html.replace(/(href|src)="\/(?!\/)/g, (m, a) => a + "=\"" + R).replace(/href=""/g, "href=\"./\"");
   const p = path.join(OUT, file);
   fs.mkdirSync(path.dirname(p), { recursive: true });
-  fs.writeFileSync(p, html);
+  fs.writeFileSync(p, file === "404.html" ? html : rel);
 }
 
 // ---------------- Home ----------------
@@ -187,8 +190,8 @@ fs.mkdirSync(path.join(OUT, 'home'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'home', 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Tech3D Viet</title>
 <link rel="canonical" href="${SITE}/"><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/"></head>
-<body><p><a href="/">Tech3D Viet home</a></p></body></html>
+<meta http-equiv="refresh" content="0; url=../"></head>
+<body><p><a href="../">Tech3D Viet home</a></p></body></html>
 `);
 
 // ---------------- RVM to glTF (ModelToGLB) ----------------
@@ -369,7 +372,7 @@ page({
     </section>
 `});
 
-fs.writeFileSync(path.join(OUT, 'CNAME'), 'www.tech3dviet.com\n');
+if (process.env.SITE_CNAME !== "0") fs.writeFileSync(path.join(OUT, "CNAME"), "www.tech3dviet.com\n");
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
