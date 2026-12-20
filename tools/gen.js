@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const OUT = process.argv[2];
 const EMAIL = process.env.SITE_EMAIL || '__CONTACT_EMAIL__';
-const SITE = 'https://www.tech3dviet.com';
+const SITE = 'https://tech3dviet.com';
 const MS = 'https://apps.microsoft.com/detail/9N04VGVZBJTT?cid=tech3dviet-site';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.tech3dviet.cadviewer';
 const YT_CHANNEL = 'https://www.youtube.com/@binhphamthanh2621';
@@ -372,7 +372,7 @@ page({
     </section>
 `});
 
-if (process.env.SITE_CNAME !== "0") fs.writeFileSync(path.join(OUT, "CNAME"), "www.tech3dviet.com\n");
+if (process.env.SITE_CNAME !== "0") fs.writeFileSync(path.join(OUT, "CNAME"), "tech3dviet.com\n");
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
