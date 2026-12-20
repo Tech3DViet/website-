@@ -7,7 +7,7 @@ const EMAIL = process.env.SITE_EMAIL || '__CONTACT_EMAIL__';
 const SITE = 'https://tech3dviet.com';
 const MS = 'https://apps.microsoft.com/detail/9N04VGVZBJTT?cid=tech3dviet-site';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.tech3dviet.cadviewer';
-const YT_CHANNEL = 'https://www.youtube.com/@binhphamthanh2621';
+const YT_CHANNEL = 'https://www.youtube.com/@tech3dviet';
 const YT_VIDEO = 'NS7KkNckP4g';
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfibwWmPyAb4h9EHVRAkvA-A-wLFTPSskl_cfJwbhRAnM-kpg/viewform?embedded=true';
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
