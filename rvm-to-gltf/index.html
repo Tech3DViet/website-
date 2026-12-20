@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RVM to glTF/GLB Converter for AVEVA PDMS & E3D | Tech3D Viet</title>
+  <meta name="description" content="ModelToGLB converts AVEVA RVM, OBJ and glTF files to GLB from the command line, offline, for digital twins, AR and VR. Windows 64-bit.">
+  <link rel="canonical" href="https://www.tech3dviet.com/rvm-to-gltf/">
+  <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech3D Viet">
+  <meta property="og:title" content="RVM to glTF/GLB Converter for AVEVA PDMS & E3D | Tech3D Viet">
+  <meta property="og:description" content="ModelToGLB converts AVEVA RVM, OBJ and glTF files to GLB from the command line, offline, for digital twins, AR and VR. Windows 64-bit.">
+  <meta property="og:url" content="https://www.tech3dviet.com/rvm-to-gltf/">
+  <meta property="og:image" content="https://www.tech3dviet.com/assets/img/rvm-gltf-pipeline.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/site.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/img/logo-mark.png" alt="" width="36" height="36"><span>Tech3D <b>Viet</b></span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/rvm-to-gltf/" aria-current="page">RVM to glTF</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">ModelToGLB</span>
+        <h1>RVM to glTF/GLB Converter</h1>
+        <p class="lead">Turn heavy AVEVA PDMS and E3D RVM files into web-ready glTF models. High-performance conversion with attribute preservation, for digital twins, AR and VR.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:24px">
+      <div class="wrap prose">
+        <img class="shot" src="/assets/img/rvm-gltf-pipeline.jpg" alt="RVM to glTF conversion pipeline" width="819" height="320">
+        <div class="callout">
+          <p><strong>Trial license key:</strong> please <a href="/contact/">contact us</a> to request a trial license key.</p>
+        </div>
+
+        <h2>Introduction</h2>
+        <p>ModelToGLB is a command-line tool for converting 3D model files into the GLB (glTF Binary) format. It supports common 3D formats and is designed for offline use, batch processing and pipeline integration.</p>
+        <p>The tool requires a valid license key to run conversions.</p>
+
+        <h2>Supported input formats</h2>
+        <ul><li><code>.rvm</code></li><li><code>.obj</code></li><li><code>.gltf</code></li></ul>
+
+        <h2>System requirements</h2>
+        <ul>
+          <li>Operating system: Windows 64-bit</li>
+          <li>Runtime: self-contained executable (no .NET installation required)</li>
+        </ul>
+
+        <h2>Basic usage</h2>
+        <p>Open Command Prompt or PowerShell, go to the folder that contains <code>ModelToGLB.exe</code>, and run:</p>
+        <pre><code>ModelToGLB.exe -i &lt;input_file&gt; -o &lt;output_file&gt; -l &lt;license_key&gt;</code></pre>
+
+        <h2>Required parameters</h2>
+        <table>
+          <tr><th>Option</th><th>Description</th></tr>
+          <tr><td><code>-i</code>, <code>--input</code></td><td>Path to the input 3D model file (<code>.rvm</code>, <code>.obj</code>, <code>.gltf</code>)</td></tr>
+          <tr><td><code>-o</code>, <code>--output</code></td><td>Output path for the generated <code>.glb</code> file</td></tr>
+          <tr><td><code>-l</code>, <code>--license</code></td><td>Valid license key</td></tr>
+        </table>
+        <p>All three options are mandatory.</p>
+
+        <h3>Optional parameters</h3>
+        <table>
+          <tr><th>Option</th><th>Description</th></tr>
+          <tr><td><code>-d</code>, <code>--overwrite</code></td><td>Overwrite an existing output file (default: <code>false</code>)</td></tr>
+          <tr><td><code>--help</code></td><td>Display help information</td></tr>
+          <tr><td><code>--version</code></td><td>Display version information</td></tr>
+        </table>
+
+        <h2>Example commands</h2>
+        <h3>Convert a model to GLB</h3>
+        <pre><code>ModelToGLB.exe -i "input_model.obj" -o "output_model.glb" -l YOUR_LICENSE_KEY</code></pre>
+        <h3>Overwrite an existing output file</h3>
+        <pre><code>ModelToGLB.exe -i "model.rvm" -o "model.glb" -l YOUR_LICENSE_KEY -d</code></pre>
+
+        <h2>License notes</h2>
+        <ul>
+          <li>A license key is required for each conversion</li>
+          <li>Trial licenses are time-limited</li>
+          <li>The tool validates the license offline</li>
+          <li>Modifying or reusing licenses is not supported</li>
+        </ul>
+
+        <h2>Common errors</h2>
+        <h3>Missing required arguments</h3>
+        <p>If required parameters are not provided, the tool displays:</p>
+        <pre><code>Required option 'i, input' is missing.
+Required option 'o, output' is missing.
+Required option 'l, license' is missing.</code></pre>
+        <p>Make sure all required options are supplied.</p>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>Use absolute paths to avoid path issues</li>
+          <li>Wrap paths in quotes if they contain spaces</li>
+          <li>Use <code>--version</code> to check your installed build</li>
+        </ul>
+
+        <h2>Support</h2>
+        <p>For license requests, issues or feature requests, please <a href="/contact/">contact us</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h4>Tech3D Viet</h4>
+          <p>Trung Nghia, Nghia Thanh, Ho Chi Minh City, Vietnam<br>
+          Phone: <a href="tel:+84937731022">+84 937 731 022</a><br>
+          Email: <a href="mailto:tech3dviet@gmail.com">tech3dviet@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Get CAD Viewer</h4>
+          <ul>
+            <li><a href="https://apps.microsoft.com/detail/9N04VGVZBJTT?cid=tech3dviet-site" rel="noopener">Microsoft Store (Windows)</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.tech3dviet.cadviewer" rel="noopener">Google Play (Android)</a></li>
+            <li><a href="/rvm-to-gltf/">ModelToGLB converter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/contact/">Contact &amp; support</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="https://www.youtube.com/@binhphamthanh2621" rel="noopener">YouTube channel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        &copy; <span id="year">2026</span> Tech3D Viet. AVEVA, PDMS and E3D are trademarks of AVEVA Group Limited. Autodesk is a registered trademark of Autodesk, Inc. Tech3D Viet is not affiliated with or endorsed by either company.
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

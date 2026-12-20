@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.tech3dviet.com/sitemap.xml

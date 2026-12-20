@@ -1,0 +1,380 @@
+// Writes the static pages of the Tech3D Viet website (output is plain HTML, no build on GitHub).
+// Usage: SITE_EMAIL=<public contact address> node gen.js <output folder>
+const fs = require('fs');
+const path = require('path');
+const OUT = process.argv[2];
+const EMAIL = process.env.SITE_EMAIL || '__CONTACT_EMAIL__';
+const SITE = 'https://www.tech3dviet.com';
+const MS = 'https://apps.microsoft.com/detail/9N04VGVZBJTT?cid=tech3dviet-site';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.tech3dviet.cadviewer';
+const YT_CHANNEL = 'https://www.youtube.com/@binhphamthanh2621';
+const YT_VIDEO = 'c6uar0LJnmM';
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfibwWmPyAb4h9EHVRAkvA-A-wLFTPSskl_cfJwbhRAnM-kpg/viewform?embedded=true';
+const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
+
+const nav = [['/', 'Home'], ['/rvm-to-gltf/', 'RVM to glTF'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy']];
+
+const msIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10.5" height="10.5" fill="#f25022"/><rect x="12.5" y="1" width="10.5" height="10.5" fill="#7fba00"/><rect x="1" y="12.5" width="10.5" height="10.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#ffb900"/></svg>`;
+const playIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .9 1 1.4 1.7.9l15.6-9.4c.7-.4.7-1.4 0-1.8L5.7 1.7C5 1.2 4 1.7 4 2.6z"/></svg>`;
+const msBtn = `<a class="store-btn" href="${MS}" rel="noopener">${msIcon}<span><small>Get it from</small><strong>Microsoft Store</strong></span></a>`;
+const playBtn = `<a class="store-btn" href="${PLAY}" rel="noopener">${playIcon}<span><small>Get it on</small><strong>Google Play</strong></span></a>`;
+
+function page({ file, url, title, description, current, body, image = '/assets/img/app-hero.jpg' }) {
+  const links = nav.map(([href, label]) =>
+    `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${SITE}${url}">
+  <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tech3D Viet">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${SITE}${url}">
+  <meta property="og:image" content="${SITE}${image}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/css/site.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/img/logo-mark.png" alt="" width="36" height="36"><span>Tech3D <b>Viet</b></span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav">
+        ${links}
+      </nav>
+    </div>
+  </header>
+
+  <main>
+${body}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h4>Tech3D Viet</h4>
+          <p>Trung Nghia, Nghia Thanh, Ho Chi Minh City, Vietnam<br>
+          Phone: <a href="tel:+84937731022">+84 937 731 022</a><br>
+          Email: ${mail}</p>
+        </div>
+        <div>
+          <h4>Get CAD Viewer</h4>
+          <ul>
+            <li><a href="${MS}" rel="noopener">Microsoft Store (Windows)</a></li>
+            <li><a href="${PLAY}" rel="noopener">Google Play (Android)</a></li>
+            <li><a href="/rvm-to-gltf/">ModelToGLB converter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/contact/">Contact &amp; support</a></li>
+            <li><a href="/privacy/">Privacy policy</a></li>
+            <li><a href="${YT_CHANNEL}" rel="noopener">YouTube channel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        &copy; <span id="year">2026</span> Tech3D Viet. AVEVA, PDMS and E3D are trademarks of AVEVA Group Limited. Autodesk is a registered trademark of Autodesk, Inc. Tech3D Viet is not affiliated with or endorsed by either company.
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
+`;
+  const p = path.join(OUT, file);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, html);
+}
+
+// ---------------- Home ----------------
+page({
+  file: 'index.html', url: '/', current: '/',
+  title: 'CAD Viewer: AVEVA PDMS RVM Viewer for Windows and Android | Tech3D Viet',
+  description: 'Open AVEVA PDMS / E3D RVM plant models on Windows and Android. Model tree, PDMS attributes, auto dimension drawings and GLB export, processed entirely on your device.',
+  body: `
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">CAD Viewer by Tech3D Viet</span>
+          <h1>AVEVA PDMS RVM Viewer</h1>
+          <p class="lead">Open RVM plant models on your laptop, tablet or phone. Browse the model tree, read PDMS attributes and make dimensioned drawings, with every file processed on your own device.</p>
+          <div class="store-row">${msBtn}${playBtn}</div>
+          <p class="note">One-time purchase, no subscription. Contact us for a trial.</p>
+        </div>
+        <img class="hero-shot" src="/assets/img/app-hero.jpg" alt="A plant model open in CAD Viewer" width="1200" height="750">
+      </div>
+    </section>
+
+    <section class="section dark" id="auto-dimension">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">New: Auto Dimension</span>
+          <h2>From 3D model to a dimensioned drawing in one click</h2>
+          <p>Select a vessel, a pipe line or any group of equipment and pick a view. CAD Viewer draws a clean 2D drawing with dimension chains in millimetres, ready to save or share.</p>
+          <ul class="ticks">
+            <li>Front, Top and Left orthographic views</li>
+            <li>Chained and overall dimensions, generated automatically</li>
+            <li>CAD-style drawing with edges and silhouettes</li>
+            <li>Save as PNG or share straight from the app</li>
+          </ul>
+          <a class="btn ghost" style="color:#fff;border-color:#7fc25a" href="${YT_CHANNEL}" rel="noopener">More videos on YouTube</a>
+        </div>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/${YT_VIDEO}?rel=0" title="CAD Viewer Auto Dimension" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="wrap grid two" style="margin-top:40px">
+        <figure style="margin:0"><img class="shot" src="/assets/img/app-autodim-front.jpg" alt="Auto dimension, front view of a vessel" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;width:100%"><figcaption style="margin-top:8px;font-size:.9rem">Vessel, front view</figcaption></figure>
+        <figure style="margin:0"><img class="shot" src="/assets/img/app-autodim-top.jpg" alt="Auto dimension, top view of a pipe line" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;width:100%"><figcaption style="margin-top:8px;font-size:.9rem">Pipe line, top view</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow">Features</span>
+          <h2>Everything you need to review a plant model</h2>
+          <p class="lead">Built for engineers, designers and site teams who need to check a PDMS or E3D model without a design seat.</p>
+        </div>
+        <div class="grid four" style="margin-top:36px">
+          <div class="card"><img src="/assets/img/app-hero.jpg" alt="RVM model in the viewer" loading="lazy" style="object-position:center"><div class="body"><h3>Fast RVM viewer</h3><p>Large RVM files stream into the view while they load. Orbit, section, measure and isolate.</p></div></div>
+          <div class="card"><img src="/assets/img/app-properties.jpg" alt="Properties panel" loading="lazy" style="object-position:right top"><div class="body"><h3>PDMS attributes</h3><p>Load the .att file exported with the model and see each element's properties.</p></div></div>
+          <div class="card"><img src="/assets/img/app-tree.jpg" alt="Model tree" loading="lazy" style="object-position:left top"><div class="body"><h3>Model hierarchy</h3><p>Browse sites, zones, equipment and pipes in the model tree, then show, hide or isolate them.</p></div></div>
+          <div class="card"><img src="/assets/img/app-settings.jpg" alt="RVM settings" loading="lazy" style="object-position:center"><div class="body"><h3>Load and export settings</h3><p>Choose smoothness and transparency when you open an RVM, then export it to glTF/GLB for web, AR and VR.</p></div></div>
+        </div>
+        <ul class="formats" style="justify-content:center;margin-top:28px">
+          <li>.rvm</li><li>.att / .txt attributes</li><li>.glb</li><li>.gltf</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <div class="center">
+          <span class="eyebrow">Why CAD Viewer</span>
+          <h2>Your engineering data stays on your device</h2>
+        </div>
+        <div class="grid three" style="margin-top:36px">
+          <div class="card pillar"><img src="/assets/img/zero-upload.jpg" alt="" loading="lazy"><div class="body"><h3>Zero-upload guarantee</h3><p>Your files and anything derived from them are never sent to our servers, a cloud service or a third party.</p></div></div>
+          <div class="card pillar"><img src="/assets/img/modern-viewer.jpg" alt="" loading="lazy"><div class="body"><h3>Works offline</h3><p>Every model is read and rendered locally, so the app works on site with no internet connection. The Autodesk Viewer engine is bundled with the app.</p></div></div>
+          <div class="card pillar"><img src="/assets/img/cross-platform.jpg" alt="" loading="lazy"><div class="body"><h3>Cross-platform</h3><p>The same viewer on Windows PCs, Android phones and tablets.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap center">
+        <h2>Open your first RVM model today</h2>
+        <p class="lead">Install CAD Viewer from your store, or ask us for a trial or a team licence.</p>
+        <div class="store-row" style="justify-content:center">${msBtn}${playBtn}<a class="btn ghost" href="/contact/">Contact us</a></div>
+      </div>
+    </section>
+`});
+
+// /home kept for old links
+fs.mkdirSync(path.join(OUT, 'home'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'home', 'index.html'), `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Tech3D Viet</title>
+<link rel="canonical" href="${SITE}/"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/"></head>
+<body><p><a href="/">Tech3D Viet home</a></p></body></html>
+`);
+
+// ---------------- RVM to glTF (ModelToGLB) ----------------
+page({
+  file: 'rvm-to-gltf/index.html', url: '/rvm-to-gltf/', current: '/rvm-to-gltf/',
+  image: '/assets/img/rvm-gltf-pipeline.jpg',
+  title: 'RVM to glTF/GLB Converter for AVEVA PDMS & E3D | Tech3D Viet',
+  description: 'ModelToGLB converts AVEVA RVM, OBJ and glTF files to GLB from the command line, offline, for digital twins, AR and VR. Windows 64-bit.',
+  body: `
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">ModelToGLB</span>
+        <h1>RVM to glTF/GLB Converter</h1>
+        <p class="lead">Turn heavy AVEVA PDMS and E3D RVM files into web-ready glTF models. High-performance conversion with attribute preservation, for digital twins, AR and VR.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:24px">
+      <div class="wrap prose">
+        <img class="shot" src="/assets/img/rvm-gltf-pipeline.jpg" alt="RVM to glTF conversion pipeline" width="819" height="320">
+        <div class="callout">
+          <p><strong>Trial license key:</strong> please <a href="/contact/">contact us</a> to request a trial license key.</p>
+        </div>
+
+        <h2>Introduction</h2>
+        <p>ModelToGLB is a command-line tool for converting 3D model files into the GLB (glTF Binary) format. It supports common 3D formats and is designed for offline use, batch processing and pipeline integration.</p>
+        <p>The tool requires a valid license key to run conversions.</p>
+
+        <h2>Supported input formats</h2>
+        <ul><li><code>.rvm</code></li><li><code>.obj</code></li><li><code>.gltf</code></li></ul>
+
+        <h2>System requirements</h2>
+        <ul>
+          <li>Operating system: Windows 64-bit</li>
+          <li>Runtime: self-contained executable (no .NET installation required)</li>
+        </ul>
+
+        <h2>Basic usage</h2>
+        <p>Open Command Prompt or PowerShell, go to the folder that contains <code>ModelToGLB.exe</code>, and run:</p>
+        <pre><code>ModelToGLB.exe -i &lt;input_file&gt; -o &lt;output_file&gt; -l &lt;license_key&gt;</code></pre>
+
+        <h2>Required parameters</h2>
+        <table>
+          <tr><th>Option</th><th>Description</th></tr>
+          <tr><td><code>-i</code>, <code>--input</code></td><td>Path to the input 3D model file (<code>.rvm</code>, <code>.obj</code>, <code>.gltf</code>)</td></tr>
+          <tr><td><code>-o</code>, <code>--output</code></td><td>Output path for the generated <code>.glb</code> file</td></tr>
+          <tr><td><code>-l</code>, <code>--license</code></td><td>Valid license key</td></tr>
+        </table>
+        <p>All three options are mandatory.</p>
+
+        <h3>Optional parameters</h3>
+        <table>
+          <tr><th>Option</th><th>Description</th></tr>
+          <tr><td><code>-d</code>, <code>--overwrite</code></td><td>Overwrite an existing output file (default: <code>false</code>)</td></tr>
+          <tr><td><code>--help</code></td><td>Display help information</td></tr>
+          <tr><td><code>--version</code></td><td>Display version information</td></tr>
+        </table>
+
+        <h2>Example commands</h2>
+        <h3>Convert a model to GLB</h3>
+        <pre><code>ModelToGLB.exe -i "input_model.obj" -o "output_model.glb" -l YOUR_LICENSE_KEY</code></pre>
+        <h3>Overwrite an existing output file</h3>
+        <pre><code>ModelToGLB.exe -i "model.rvm" -o "model.glb" -l YOUR_LICENSE_KEY -d</code></pre>
+
+        <h2>License notes</h2>
+        <ul>
+          <li>A license key is required for each conversion</li>
+          <li>Trial licenses are time-limited</li>
+          <li>The tool validates the license offline</li>
+          <li>Modifying or reusing licenses is not supported</li>
+        </ul>
+
+        <h2>Common errors</h2>
+        <h3>Missing required arguments</h3>
+        <p>If required parameters are not provided, the tool displays:</p>
+        <pre><code>Required option 'i, input' is missing.
+Required option 'o, output' is missing.
+Required option 'l, license' is missing.</code></pre>
+        <p>Make sure all required options are supplied.</p>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>Use absolute paths to avoid path issues</li>
+          <li>Wrap paths in quotes if they contain spaces</li>
+          <li>Use <code>--version</code> to check your installed build</li>
+        </ul>
+
+        <h2>Support</h2>
+        <p>For license requests, issues or feature requests, please <a href="/contact/">contact us</a>.</p>
+      </div>
+    </section>
+`});
+
+// ---------------- Contact ----------------
+page({
+  file: 'contact/index.html', url: '/contact/', current: '/contact/',
+  title: 'Contact & Support | Tech3D Viet',
+  description: 'Report an issue, suggest a feature or request a trial for Tech3D Viet CAD Viewer and the ModelToGLB converter.',
+  body: `
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Contact</span>
+        <h1>Submit a support request</h1>
+        <p class="lead">Use the form below to report an issue, suggest a new feature, or request a trial of Tech3D Viet CAD Viewer. We will reply to your email as soon as possible.</p>
+        <p>Prefer email? Write to ${mail} or call <a href="tel:+84937731022">+84 937 731 022</a>.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px">
+      <div class="wrap" style="max-width:820px">
+        <iframe class="form-frame" src="${FORM}" title="Support request form" loading="lazy">Loading…</iframe>
+      </div>
+    </section>
+`});
+
+// ---------------- Privacy (text kept as published on the old site) ----------------
+page({
+  file: 'privacy/index.html', url: '/privacy/', current: '/privacy/',
+  title: 'Privacy Policy | Tech3D Viet - CAD Viewer',
+  description: 'Privacy policy for Tech3D Viet - CAD Viewer: no personal data collection, all 3D model processing on your device.',
+  body: `
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">Privacy</span>
+        <h1>Privacy Policy for Tech3D Viet - CAD Viewer</h1>
+        <p class="lead">Effective Date: November 21, 2025</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px">
+      <div class="wrap prose">
+        <p>This Privacy Policy explains how Tech3D Viet - CAD Viewer ("the App," "we," "us," or "our") operates concerning user data and privacy.</p>
+
+        <h2>1. Data Collection and Processing</h2>
+        <p>We are committed to protecting your privacy. The core functionality of Tech3D Viet - CAD Viewer involves reading and processing user-provided 3D model files.</p>
+        <p>We adhere to a strict <strong>client-side-only data processing model</strong>:</p>
+        <ul>
+          <li><strong>No Personal Data Collection:</strong> The App does not collect, transmit, store, or share any personal identifiable information (PII) from users, such as names, email addresses, phone numbers, or demographic information.</li>
+          <li><strong>3D Model Data is Local:</strong> All processing of your 3D model files (including rendering, analysis, or modification) is performed locally on your device (client side).</li>
+          <li><strong>No File Transmission:</strong> We do not upload, copy, or transmit your 3D model files, or any content derived from them, to our servers or any third-party servers. Your files remain <strong>exclusively on your device</strong>.</li>
+        </ul>
+
+        <h2>2. Information We Do Collect (Non-Personal)</h2>
+        <p>The only information we may collect is non-personal data necessary for maintaining and improving the App, provided that it does not contain or link to your personal identity or 3D model data:</p>
+        <ul>
+          <li><strong>Operational Data:</strong> Standard analytics data provided by the app store (e.g., number of downloads, app crashes, country of download). This data is <strong>aggregated and anonymous</strong>.</li>
+          <li><strong>Technical Logs:</strong> Basic, anonymized data about your device type and operating system version for troubleshooting purposes.</li>
+        </ul>
+
+        <h2>3. Third-Party Services</h2>
+        <p>The App does not use any third-party analytics, advertising, or external data collection services.</p>
+
+        <h2>4. Children's Privacy</h2>
+        <p>The App is not directed at children under the age of 13, and we do not knowingly collect personal information from children under 13. Given our policy of zero personal data collection, we believe we are fully compliant with the Children's Online Privacy Protection Act (COPPA).</p>
+
+        <h2>5. Changes to This Privacy Policy</h2>
+        <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Effective Date."</p>
+
+        <h2>6. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, you can contact us:</p>
+        <ul>
+          <li>By email: ${mail}</li>
+          <li>By visiting this page on our website: <a href="/contact/">https://www.tech3dviet.com/contact</a></li>
+        </ul>
+      </div>
+    </section>
+`});
+
+// ---------------- 404 ----------------
+page({
+  file: '404.html', url: '/404.html', current: '',
+  title: 'Page not found | Tech3D Viet',
+  description: 'The page you are looking for does not exist.',
+  body: `
+    <section class="section">
+      <div class="wrap center">
+        <h1>Page not found</h1>
+        <p class="lead">The page you are looking for has moved or does not exist.</p>
+        <p><a class="btn" href="/">Go to the home page</a></p>
+      </div>
+    </section>
+`});
+
+fs.writeFileSync(path.join(OUT, 'CNAME'), 'www.tech3dviet.com\n');
+fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['/', '/rvm-to-gltf/', '/contact/', '/privacy/'].map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+</urlset>
+`);
+console.log('ok, email placeholder:', EMAIL === '__CONTACT_EMAIL__');
