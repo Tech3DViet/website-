@@ -296,6 +296,10 @@ const NEWS = [
     body: `
         <p>When you find a clash or a missing support in the model, you need to show your team exactly where it is. <strong>Viewpoints</strong> in CAD Viewer saves the view, lets you mark it up, and shares it in one tap, through the apps your team already uses.</p>
 
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/uUG3zGV5CcE?rel=0" title="CAD Viewer Viewpoints" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
         <figure>
           <img class="shot" src="/assets/img/app-viewpoints.jpg" alt="The Viewpoints panel with an annotated viewpoint" loading="lazy">
           <figcaption>A viewpoint with an arrow, a revision cloud, a text note and a 3D pin. The panel on the right lists the saved viewpoints.</figcaption>
@@ -336,7 +340,7 @@ const NEWS = [
         </ul>
 
         <div class="callout">
-          <p>Viewpoints comes in the next update of CAD Viewer for Windows and Android. Get the app from your store, or <a href="/contact/">contact us</a> for a trial.</p>
+          <p>Viewpoints is available now in the latest update of CAD Viewer for Windows and Android. Get the app from your store, or <a href="/contact/">contact us</a> for a trial.</p>
         </div>
         <div class="store-row">${msBtn}${playBtn}</div>
 `,
@@ -349,6 +353,10 @@ const NEWS = [
     image: '/assets/img/app-matoverride.jpg',
     body: `
         <p>A plant model has thousands of objects in a few PDMS colors. To follow one system, show the progress of an area, or look past the structure, you need your own colors. <strong>Material Override</strong> lets you set them in a few taps.</p>
+
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/TKn6yxgMCLo?rel=0" title="CAD Viewer Material Override" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
 
         <figure>
           <img class="shot" src="/assets/img/app-matoverride.jpg" alt="Material Override panel with four overrides on a plant model" loading="lazy">
@@ -383,7 +391,7 @@ const NEWS = [
         <p>Overrides are saved on your device for each model, and come back when you open the same model again. They change only how the model looks in CAD Viewer: the RVM file itself is never modified, and insulation and obstruction volumes keep their own look unless you pick them yourself.</p>
 
         <div class="callout">
-          <p>Material Override comes in the next update of CAD Viewer for Windows and Android. Get the app from your store, or <a href="/contact/">contact us</a> for a trial.</p>
+          <p>Material Override is available now in the latest update of CAD Viewer for Windows and Android. Get the app from your store, or <a href="/contact/">contact us</a> for a trial.</p>
         </div>
         <div class="store-row">${msBtn}${playBtn}</div>
 `,
