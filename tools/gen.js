@@ -321,7 +321,7 @@ const NEWS = [
         <p><strong>Share Image</strong> makes a high-resolution picture of the viewpoint with its markups, pins and a title block (title, note, model name and date), and opens your device's share menu: send it by chat, Teams or email in a few seconds. <strong>Save Image</strong> keeps the same picture as a PNG file.</p>
 
         <figure>
-          <img class="shot" src="/assets/img/app-viewpoint-share.jpg" alt="A shared viewpoint image with markups and a title block" loading="lazy">
+          <img class="shot" src="/assets/img/app-viewpoint-image.jpg" alt="A shared viewpoint image with markups and a title block" loading="lazy">
           <figcaption>The shared image: the view, the markups and pin, and the title block.</figcaption>
         </figure>
 
