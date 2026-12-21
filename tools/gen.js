@@ -12,14 +12,14 @@ const YT_VIDEO = 'NS7KkNckP4g';
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSfibwWmPyAb4h9EHVRAkvA-A-wLFTPSskl_cfJwbhRAnM-kpg/viewform?embedded=true';
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`;
 
-const nav = [['/', 'Home'], ['/rvm-to-gltf/', 'RVM to glTF'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy']];
+const nav = [['/', 'Home'], ['/rvm-to-gltf/', 'RVM to glTF'], ['/news/', 'News'], ['/contact/', 'Contact'], ['/privacy/', 'Privacy']];
 
 const msIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10.5" height="10.5" fill="#f25022"/><rect x="12.5" y="1" width="10.5" height="10.5" fill="#7fba00"/><rect x="1" y="12.5" width="10.5" height="10.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#ffb900"/></svg>`;
 const playIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .9 1 1.4 1.7.9l15.6-9.4c.7-.4.7-1.4 0-1.8L5.7 1.7C5 1.2 4 1.7 4 2.6z"/></svg>`;
 const msBtn = `<a class="store-btn" href="${MS}" rel="noopener">${msIcon}<span><small>Get it from</small><strong>Microsoft Store</strong></span></a>`;
 const playBtn = `<a class="store-btn" href="${PLAY}" rel="noopener">${playIcon}<span><small>Get it on</small><strong>Google Play</strong></span></a>`;
 
-function page({ file, url, title, description, current, body, image = '/assets/img/app-hero.jpg' }) {
+function page({ file, url, title, description, current, body, image = '/assets/img/app-hero.jpg', type = 'website' }) {
   const links = nav.map(([href, label]) =>
     `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ');
   const html = `<!DOCTYPE html>
@@ -31,14 +31,14 @@ function page({ file, url, title, description, current, body, image = '/assets/i
   <meta name="description" content="${description}">
   <link rel="canonical" href="${SITE}${url}">
   <link rel="icon" type="image/png" href="/assets/img/logo-mark.png">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${type}">
   <meta property="og:site_name" content="Tech3D Viet">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${SITE}${url}">
   <meta property="og:image" content="${SITE}${image}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/css/site.css?v=1">
+  <link rel="stylesheet" href="/assets/css/site.css?v=2">
 </head>
 <body>
   <header class="site-header">
@@ -284,6 +284,116 @@ Required option 'l, license' is missing.</code></pre>
     </section>
 `});
 
+// ---------------- News ----------------
+// Newest first. Each post: slug (folder under /news/), date (YYYY-MM-DD), title, summary, image, body (HTML).
+const NEWS = [
+  {
+    slug: 'auto-dimension',
+    date: '2026-12-21',
+    title: 'Auto Dimension: dimensioned drawings straight from your RVM model',
+    summary: 'Select a vessel, a pipe line or a group of equipment, pick Front, Top or Left, and CAD Viewer draws a 2D drawing with dimension chains in millimetres, ready to save or share.',
+    image: '/assets/img/app-autodim-front.jpg',
+    body: `
+        <p>Checking a size on site used to mean opening the design software, or measuring one distance at a time. With <strong>Auto Dimension</strong>, CAD Viewer turns any part of a PDMS or E3D model into a dimensioned 2D drawing in one click, on your Windows PC or Android phone and tablet.</p>
+
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/${YT_VIDEO}?rel=0" title="CAD Viewer Auto Dimension" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Open your model</strong> (.rvm, .glb or .gltf).</li>
+          <li><strong>Choose what to dimension.</strong> Click an object in the 3D view, or pick an equipment, a pipe or a whole zone in the Model Browser. A group includes everything under it. If you pick a single part, its parent item is used.</li>
+          <li><strong>Tap the ruler button</strong> in the toolbar and choose <em>Front View</em>, <em>Top View</em> or <em>Left View</em>.</li>
+          <li>CAD Viewer isolates the group, switches to an orthographic view and fits it on screen with the dimensions drawn.</li>
+          <li><strong>Save PNG</strong> or <strong>Share</strong> the drawing. When you are done, <strong>Clear Dimensions</strong> brings the full model and the normal 3D view back.</li>
+        </ol>
+
+        <figure>
+          <img class="shot" src="/assets/img/app-autodim-front.jpg" alt="Auto dimension, front view of a vessel" loading="lazy">
+          <figcaption>A vessel in front view, with dimension chains below and to the left.</figcaption>
+        </figure>
+
+        <h2>What you get</h2>
+        <ul>
+          <li><strong>Three standard views.</strong> Front is seen from the south, Top from above and Left from the west, the same orientation as the plant model.</li>
+          <li><strong>Chain and overall dimensions.</strong> The edges of every item in the group are collected along both screen directions. Each direction gets a chain between consecutive edges plus one overall dimension: horizontal ones below the group, vertical ones to its left. All values are in millimetres.</li>
+          <li><strong>Readable on busy models.</strong> Edges that are very close together are merged, so a drawing has at most 80 edges per direction. A label is left out when there is no room to print it.</li>
+          <li><strong>A CAD-style drawing.</strong> A white background with black edges and outlines instead of the shaded 3D look. Insulation and obstruction volumes are hidden so they don't cover the steel.</li>
+          <li><strong>Live on screen.</strong> The dimensions stay attached to the model while you pan and zoom to check details.</li>
+        </ul>
+
+        <figure>
+          <img class="shot" src="/assets/img/app-autodim-top.jpg" alt="Auto dimension, top view of a pipe line" loading="lazy">
+          <figcaption>A pipe line in top view.</figcaption>
+        </figure>
+
+        <h2>Save and share</h2>
+        <p><strong>Save PNG</strong> writes a high-resolution image (twice the screen size) with a title block: the group name, the view, the number of items, the model name and the date, and the note "dimensions in mm". <strong>Share</strong> sends the same image through your device's share menu, so it can go straight to a colleague by chat or email. The file is named after the group and the view, for example <code>V-1201 - Front.png</code>.</p>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>The outlines are drawn for the chosen view. If you rotate the model, run the view again to get a clean drawing.</li>
+          <li>PDMS models sometimes contain empty, zero-size boxes. Auto Dimension ignores them so they don't stretch the dimension chains, and tells you how many it skipped.</li>
+          <li>Nothing is uploaded: the drawing is made on your device, like everything else in CAD Viewer, so it works on site without an internet connection.</li>
+        </ul>
+
+        <div class="callout">
+          <p>Auto Dimension is part of CAD Viewer for Windows and Android. Get it from your store, or <a href="/contact/">contact us</a> for a trial.</p>
+        </div>
+        <div class="store-row">${msBtn}${playBtn}</div>
+`,
+  },
+];
+
+const fmtDate = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+page({
+  file: 'news/index.html', url: '/news/', current: '/news/',
+  title: 'News | Tech3D Viet',
+  description: 'News, new features and how-to articles for CAD Viewer and the Tech3D Viet RVM tools.',
+  body: `
+    <section class="page-head">
+      <div class="wrap">
+        <span class="eyebrow">News</span>
+        <h1>What's new in CAD Viewer</h1>
+        <p class="lead">New features, updates and how-to articles.</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px">
+      <div class="wrap news-list">
+${NEWS.map((n) => `        <a class="news-item" href="/news/${n.slug}/">
+          <img src="${n.image}" alt="" loading="lazy">
+          <div class="body">
+            <p class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time></p>
+            <h2>${n.title}</h2>
+            <p>${n.summary}</p>
+            <span>Read more &rarr;</span>
+          </div>
+        </a>`).join('\n')}
+      </div>
+    </section>
+`});
+
+for (const n of NEWS) {
+  page({
+    file: `news/${n.slug}/index.html`, url: `/news/${n.slug}/`, current: '/news/', type: 'article',
+    image: n.image, title: `${n.title} | Tech3D Viet`, description: n.summary,
+    body: `
+    <section class="page-head">
+      <div class="wrap prose">
+        <a href="/news/">&larr; News</a>
+        <h1 style="margin-top:.4em">${n.title}</h1>
+        <p class="post-meta"><time datetime="${n.date}">${fmtDate(n.date)}</time> &middot; Tech3D Viet</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px">
+      <article class="wrap prose">${n.body}
+      </article>
+    </section>
+`});
+}
+
 // ---------------- Contact ----------------
 page({
   file: 'contact/index.html', url: '/contact/', current: '/contact/',
@@ -377,7 +487,7 @@ fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['/', '/rvm-to-gltf/', '/contact/', '/privacy/'].map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
+${['/', '/rvm-to-gltf/', '/news/', ...NEWS.map(n => '/news/' + n.slug + '/'), '/contact/', '/privacy/'].map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}
 </urlset>
 `);
 console.log('ok, email placeholder:', EMAIL === '__CONTACT_EMAIL__');

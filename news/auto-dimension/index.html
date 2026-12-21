@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Dimension: dimensioned drawings straight from your RVM model | Tech3D Viet</title>
+  <meta name="description" content="Select a vessel, a pipe line or a group of equipment, pick Front, Top or Left, and CAD Viewer draws a 2D drawing with dimension chains in millimetres, ready to save or share.">
+  <link rel="canonical" href="https://tech3dviet.com/news/auto-dimension/">
+  <link rel="icon" type="image/png" href="../../assets/img/logo-mark.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tech3D Viet">
+  <meta property="og:title" content="Auto Dimension: dimensioned drawings straight from your RVM model | Tech3D Viet">
+  <meta property="og:description" content="Select a vessel, a pipe line or a group of equipment, pick Front, Top or Left, and CAD Viewer draws a 2D drawing with dimension chains in millimetres, ready to save or share.">
+  <meta property="og:url" content="https://tech3dviet.com/news/auto-dimension/">
+  <meta property="og:image" content="https://tech3dviet.com/assets/img/app-autodim-front.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=2">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../../"><img src="../../assets/img/logo-mark.png" alt="" width="36" height="36"><span>Tech3D <b>Viet</b></span></a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('.nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav">
+        <a href="../../">Home</a>
+        <a href="../../rvm-to-gltf/">RVM to glTF</a>
+        <a href="../../news/" aria-current="page">News</a>
+        <a href="../../contact/">Contact</a>
+        <a href="../../privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-head">
+      <div class="wrap prose">
+        <a href="../../news/">&larr; News</a>
+        <h1 style="margin-top:.4em">Auto Dimension: dimensioned drawings straight from your RVM model</h1>
+        <p class="post-meta"><time datetime="2026-12-21">21 December 2026</time> &middot; Tech3D Viet</p>
+      </div>
+    </section>
+    <section class="section" style="padding-top:16px">
+      <article class="wrap prose">
+        <p>Checking a size on site used to mean opening the design software, or measuring one distance at a time. With <strong>Auto Dimension</strong>, CAD Viewer turns any part of a PDMS or E3D model into a dimensioned 2D drawing in one click, on your Windows PC or Android phone and tablet.</p>
+
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/NS7KkNckP4g?rel=0" title="CAD Viewer Auto Dimension" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li><strong>Open your model</strong> (.rvm, .glb or .gltf).</li>
+          <li><strong>Choose what to dimension.</strong> Click an object in the 3D view, or pick an equipment, a pipe or a whole zone in the Model Browser. A group includes everything under it. If you pick a single part, its parent item is used.</li>
+          <li><strong>Tap the ruler button</strong> in the toolbar and choose <em>Front View</em>, <em>Top View</em> or <em>Left View</em>.</li>
+          <li>CAD Viewer isolates the group, switches to an orthographic view and fits it on screen with the dimensions drawn.</li>
+          <li><strong>Save PNG</strong> or <strong>Share</strong> the drawing. When you are done, <strong>Clear Dimensions</strong> brings the full model and the normal 3D view back.</li>
+        </ol>
+
+        <figure>
+          <img class="shot" src="../../assets/img/app-autodim-front.jpg" alt="Auto dimension, front view of a vessel" loading="lazy">
+          <figcaption>A vessel in front view, with dimension chains below and to the left.</figcaption>
+        </figure>
+
+        <h2>What you get</h2>
+        <ul>
+          <li><strong>Three standard views.</strong> Front is seen from the south, Top from above and Left from the west, the same orientation as the plant model.</li>
+          <li><strong>Chain and overall dimensions.</strong> The edges of every item in the group are collected along both screen directions. Each direction gets a chain between consecutive edges plus one overall dimension: horizontal ones below the group, vertical ones to its left. All values are in millimetres.</li>
+          <li><strong>Readable on busy models.</strong> Edges that are very close together are merged, so a drawing has at most 80 edges per direction. A label is left out when there is no room to print it.</li>
+          <li><strong>A CAD-style drawing.</strong> A white background with black edges and outlines instead of the shaded 3D look. Insulation and obstruction volumes are hidden so they don't cover the steel.</li>
+          <li><strong>Live on screen.</strong> The dimensions stay attached to the model while you pan and zoom to check details.</li>
+        </ul>
+
+        <figure>
+          <img class="shot" src="../../assets/img/app-autodim-top.jpg" alt="Auto dimension, top view of a pipe line" loading="lazy">
+          <figcaption>A pipe line in top view.</figcaption>
+        </figure>
+
+        <h2>Save and share</h2>
+        <p><strong>Save PNG</strong> writes a high-resolution image (twice the screen size) with a title block: the group name, the view, the number of items, the model name and the date, and the note "dimensions in mm". <strong>Share</strong> sends the same image through your device's share menu, so it can go straight to a colleague by chat or email. The file is named after the group and the view, for example <code>V-1201 - Front.png</code>.</p>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>The outlines are drawn for the chosen view. If you rotate the model, run the view again to get a clean drawing.</li>
+          <li>PDMS models sometimes contain empty, zero-size boxes. Auto Dimension ignores them so they don't stretch the dimension chains, and tells you how many it skipped.</li>
+          <li>Nothing is uploaded: the drawing is made on your device, like everything else in CAD Viewer, so it works on site without an internet connection.</li>
+        </ul>
+
+        <div class="callout">
+          <p>Auto Dimension is part of CAD Viewer for Windows and Android. Get it from your store, or <a href="../../contact/">contact us</a> for a trial.</p>
+        </div>
+        <div class="store-row"><a class="store-btn" href="https://apps.microsoft.com/detail/9N04VGVZBJTT?cid=tech3dviet-site" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="10.5" height="10.5" fill="#f25022"/><rect x="12.5" y="1" width="10.5" height="10.5" fill="#7fba00"/><rect x="1" y="12.5" width="10.5" height="10.5" fill="#00a4ef"/><rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#ffb900"/></svg><span><small>Get it from</small><strong>Microsoft Store</strong></span></a><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.tech3dviet.cadviewer" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6v18.8c0 .9 1 1.4 1.7.9l15.6-9.4c.7-.4.7-1.4 0-1.8L5.7 1.7C5 1.2 4 1.7 4 2.6z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div>
+
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <h4>Tech3D Viet</h4>
+          <p>Trung Nghia, Nghia Thanh, Ho Chi Minh City, Vietnam<br>
+          Phone: <a href="tel:+84937731022">+84 937 731 022</a><br>
+          Email: <a href="mailto:tech3dviet@gmail.com">tech3dviet@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Get CAD Viewer</h4>
+          <ul>
+            <li><a href="https://apps.microsoft.com/detail/9N04VGVZBJTT?cid=tech3dviet-site" rel="noopener">Microsoft Store (Windows)</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.tech3dviet.cadviewer" rel="noopener">Google Play (Android)</a></li>
+            <li><a href="../../rvm-to-gltf/">ModelToGLB converter</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="../../contact/">Contact &amp; support</a></li>
+            <li><a href="../../privacy/">Privacy policy</a></li>
+            <li><a href="https://www.youtube.com/@tech3dviet" rel="noopener">YouTube channel</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal">
+        &copy; <span id="year">2026</span> Tech3D Viet. AVEVA, PDMS and E3D are trademarks of AVEVA Group Limited. Autodesk is a registered trademark of Autodesk, Inc. Tech3D Viet is not affiliated with or endorsed by either company.
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
