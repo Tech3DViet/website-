@@ -288,6 +288,107 @@ Required option 'l, license' is missing.</code></pre>
 // Newest first. Each post: slug (folder under /news/), date (YYYY-MM-DD), title, summary, image, body (HTML).
 const NEWS = [
   {
+    slug: 'viewpoints',
+    date: '2026-12-21',
+    title: 'Viewpoints: mark up the model and share what you found',
+    summary: 'Save a view of the model, draw arrows, clouds and notes on it, pin the exact spot in 3D, and send it to your team as an image or a BCF file. No account and no server needed.',
+    image: '/assets/img/app-viewpoints.jpg',
+    body: `
+        <p>When you find a clash or a missing support in the model, you need to show your team exactly where it is. <strong>Viewpoints</strong> in CAD Viewer saves the view, lets you mark it up, and shares it in one tap, through the apps your team already uses.</p>
+
+        <figure>
+          <img class="shot" src="/assets/img/app-viewpoints.jpg" alt="The Viewpoints panel with an annotated viewpoint" loading="lazy">
+          <figcaption>A viewpoint with an arrow, a revision cloud, a text note and a 3D pin. The panel on the right lists the saved viewpoints.</figcaption>
+        </figure>
+
+        <h2>Save a view</h2>
+        <ol>
+          <li>Tap <strong>Viewpoints</strong> at the top of the app to open the panel.</li>
+          <li>Move the camera to the problem area. Hide, isolate or section the model as you need.</li>
+          <li>Tap <strong>Create Viewpoint</strong>, give it a title and a note, and save.</li>
+        </ol>
+        <p>The viewpoint keeps the camera, the section planes, the hidden and isolated objects, and the selection. Tap it in the list later and the model goes straight back to that view. If you change the view, <strong>Update View</strong> saves it again.</p>
+
+        <h2>Mark it up</h2>
+        <p>Tap <strong>Add Annotation</strong> and draw on the view:</p>
+        <ul>
+          <li><strong>Arrow</strong>, <strong>revision cloud</strong>, <strong>text</strong> and <strong>freehand</strong> markups, drawn on the view like on a printed drawing;</li>
+          <li><strong>Pins</strong>, placed on the model itself. A pin stays on that spot in 3D, so it can be found from any angle.</li>
+        </ul>
+        <p>Press <strong>Save Viewpoint</strong> when you are done. The markups show when you go to the viewpoint and step aside when you move the camera.</p>
+
+        <h2>Share with your team</h2>
+        <p><strong>Share Image</strong> makes a high-resolution picture of the viewpoint with its markups, pins and a title block (title, note, model name and date), and opens your device's share menu: send it by chat, Teams or email in a few seconds. <strong>Save Image</strong> keeps the same picture as a PNG file.</p>
+
+        <figure>
+          <img class="shot" src="/assets/img/app-viewpoint-share.jpg" alt="A shared viewpoint image with markups and a title block" loading="lazy">
+          <figcaption>The shared image: the view, the markups and pin, and the title block.</figcaption>
+        </figure>
+
+        <h2>BCF for coordination tools</h2>
+        <p><strong>Share BCF</strong> and <strong>Save BCF</strong> export all the viewpoints of the model as one BCF 2.1 file (<code>.bcfzip</code>): one topic per viewpoint, with its title, note, camera and snapshot. BCF is the open format for model issues, so the list can be opened in coordination and review tools that read BCF.</p>
+
+        <h2>Private and offline</h2>
+        <ul>
+          <li>Viewpoints are saved on your device with the model, and come back the next time you open the same file.</li>
+          <li>No account, no server and no internet connection are needed. Nothing leaves your device until you share it yourself.</li>
+          <li>Search the list by title or note when a model has many viewpoints.</li>
+        </ul>
+
+        <div class="callout">
+          <p>Viewpoints comes in the next update of CAD Viewer for Windows and Android. Get the app from your store, or <a href="/contact/">contact us</a> for a trial.</p>
+        </div>
+        <div class="store-row">${msBtn}${playBtn}</div>
+`,
+  },
+  {
+    slug: 'material-override',
+    date: '2026-12-21',
+    title: 'Material Override: color the model your way',
+    summary: 'Give any equipment, pipe line or area its own color and transparency to make it stand out, see through the steel, or show the status of a system. Your colors are kept for the next time.',
+    image: '/assets/img/app-matoverride.jpg',
+    body: `
+        <p>A plant model has thousands of objects in a few PDMS colors. To follow one system, show the progress of an area, or look past the structure, you need your own colors. <strong>Material Override</strong> lets you set them in a few taps.</p>
+
+        <figure>
+          <img class="shot" src="/assets/img/app-matoverride.jpg" alt="Material Override panel with four overrides on a plant model" loading="lazy">
+          <figcaption>Pipes in orange, equipment in blue, steel in see-through green, and the rest of the plant faded to 85% transparent white.</figcaption>
+        </figure>
+
+        <h2>How to use it</h2>
+        <ol>
+          <li>Tap the <strong>palette button</strong> in the toolbar to open the Material Override panel.</li>
+          <li><strong>Choose the objects</strong>: click them in the 3D view, or pick an equipment, a pipe or a whole area in the Model Browser. A group includes everything under it.</li>
+          <li><strong>Pick a color</strong> (nine presets or any color you like) and a <strong>transparency</strong> from 0 to 90%.</li>
+          <li>Tap <strong>Apply</strong>. The objects take the new look straight away.</li>
+        </ol>
+
+        <h2>Manage your overrides</h2>
+        <ul>
+          <li>The panel lists every override with its color and number of objects.</li>
+          <li><strong>Select</strong> an override to find its objects again, or <strong>delete</strong> it to bring their original colors back.</li>
+          <li><strong>Reset</strong> restores the original colors of the selected objects only; <strong>Reset all</strong> clears every override.</li>
+          <li>Applying a new color to objects that already have one simply replaces it.</li>
+        </ul>
+
+        <h2>Ideas</h2>
+        <ul>
+          <li><strong>Follow a system:</strong> give a pipe line or a utility its own color and follow it through the plant.</li>
+          <li><strong>See through:</strong> make the steel or the surrounding areas transparent to look at what is behind them.</li>
+          <li><strong>Show status:</strong> color areas as done, in progress or on hold for a progress meeting.</li>
+          <li><strong>Better pictures:</strong> the colors show in the images you share from <a href="/news/viewpoints/">Viewpoints</a>.</li>
+        </ul>
+
+        <h2>Kept for next time</h2>
+        <p>Overrides are saved on your device for each model, and come back when you open the same model again. They change only how the model looks in CAD Viewer: the RVM file itself is never modified, and insulation and obstruction volumes keep their own look unless you pick them yourself.</p>
+
+        <div class="callout">
+          <p>Material Override comes in the next update of CAD Viewer for Windows and Android. Get the app from your store, or <a href="/contact/">contact us</a> for a trial.</p>
+        </div>
+        <div class="store-row">${msBtn}${playBtn}</div>
+`,
+  },
+  {
     slug: 'auto-dimension',
     date: '2026-12-21',
     title: 'Auto Dimension: dimensioned drawings straight from your RVM model',
