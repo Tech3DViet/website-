@@ -297,7 +297,7 @@ const NEWS = [
         <p>When you find a clash or a missing support in the model, you need to show your team exactly where it is. <strong>Viewpoints</strong> in CAD Viewer saves the view, lets you mark it up, and shares it in one tap, through the apps your team already uses.</p>
 
         <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/uUG3zGV5CcE?rel=0" title="CAD Viewer Viewpoints" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/am5KSAy_gyI?rel=0" title="CAD Viewer Viewpoints" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
 
         <figure>
@@ -355,7 +355,7 @@ const NEWS = [
         <p>A plant model has thousands of objects in a few PDMS colors. To follow one system, show the progress of an area, or look past the structure, you need your own colors. <strong>Material Override</strong> lets you set them in a few taps.</p>
 
         <div class="video">
-          <iframe src="https://www.youtube-nocookie.com/embed/TKn6yxgMCLo?rel=0" title="CAD Viewer Material Override" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe src="https://www.youtube-nocookie.com/embed/9I8BevZOyts?rel=0" title="CAD Viewer Material Override" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
 
         <figure>
